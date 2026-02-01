@@ -431,7 +431,21 @@
             event.stopPropagation();
             progress[taskId] = !progress[taskId];
             localStorage.setItem('mcProgress', JSON.stringify(progress));
-            render();
+            
+            // Update just this task's UI without re-rendering everything
+            const taskEl = event.currentTarget;
+            taskEl.classList.toggle('completed');
+            
+            // Update phase counter
+            const phaseEl = taskEl.closest('.phase');
+            const phaseId = phaseEl.id.replace('phase-', '');
+            const phase = phases.find(p => p.id === phaseId);
+            const completedTasks = phase.tasks.filter(t => progress[t.id]).length;
+            const counter = phaseEl.querySelector('.phase-header h2 span');
+            counter.textContent = `(${completedTasks}/${phase.tasks.length})`;
+            
+            // Update global progress
+            updateProgress();
         }
 
         function updateProgress() {
