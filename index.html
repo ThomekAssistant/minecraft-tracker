@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Progression Tracker - Road to Ender Dragon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header h1::before {
+            content: '🐉 ';
+        }
+
+        .subtitle {
+            color: #a0a0a0;
+            font-size: 1.1rem;
+        }
+
+        .progress-section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d26a, #00ff88);
+            border-radius: 15px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: #1a1a2e;
+        }
+
+        .phase {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.2s;
+        }
+
+        .phase:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .phase-header {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .phase-header:hover {
+            background: rgba(0,0,0,0.4);
+        }
+
+        .phase-header h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+
+        .phase-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .phase.expanded .phase-toggle {
+            transform: rotate(180deg);
+        }
+
+        .phase-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .phase.expanded .phase-content {
+            max-height: 2000px;
+        }
+
+        .tasks {
+            padding: 20px;
+        }
+
+        .task {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .task:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .task.completed {
+            opacity: 0.6;
+        }
+
+        .task.completed .task-text {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #00d26a;
+            border-radius: 6px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .task.completed .checkbox {
+            background: #00d26a;
+        }
+
+        .checkbox::after {
+            content: '✓';
+            color: #1a1a2e;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .task.completed .checkbox::after {
+            opacity: 1;
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 1rem;
+        }
+
+        .task-sub {
+            font-size: 0.8rem;
+            color: #888;
+            margin-left: 39px;
+            margin-top: -5px;
+            margin-bottom: 10px;
+        }
+
+        .reset-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+            transition: all 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 10px 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .phase-header h2 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Road to Ender Dragon</h1>
+            <p class="subtitle">Ta progression complète vers la victoire !</p>
+        </header>
+
+        <div class="progress-section">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">0%</div>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value" id="completedCount">0</div>
+                    <div class="stat-label">Complétés</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="totalCount">0</div>
+                    <div class="stat-label">Total</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="phases"></div>
+    </div>
+
+    <button class="reset-btn" onclick="resetProgress()">🔄 Réinitialiser</button>
+
+    <script>
+        const phases = [
+            {
+                id: 'spawn',
+                icon: '🌳',
+                title: 'Phase 1 : Spawn & Survie',
+                tasks: [
+                    { id: 's1', text: 'Trouver un point de spawn sécurisé', sub: 'Cherche une grotte ou construis un abri temporaire' },
+                    { id: 's2', text: 'Récolter du bois', sub: 'Punch des arbres pour obtenir des logs' },
+                    { id: 's3', text: 'Créer une table de craft', sub: '4 planks dans un carré 2x2' },
+                    { id: 's4', text: 'Fabriquer des outils en bois', sub: 'Pioche, hache, épée, pelle' },
+                    { id: 's5', text: 'Miner de la pierre', sub: 'Trouve du cobblestone sous terre' },
+                    { id: 's6', text: 'Fabriquer des outils en pierre', sub: 'Upgrade tes outils de base' },
+                    { id: 's7', text: 'Trouver de la nourriture', sub: 'Tue des animaux ou récolte des graines' },
+                    { id: 's8', text: 'Construire un abri de base', sub: 'Même une petite cabane suffit pour la nuit' }
+                ]
+            },
+            {
+                id: 'mining',
+                icon: '⛏️',
+                title: 'Phase 2 : Mining & Minerais',
+                tasks: [
+                    { id: 'm1', text: 'Trouver du charbon', sub: 'Pour faire des torches' },
+                    { id: 'm2', text: 'Miner du fer', sub: 'Y=16 à Y=64, nécessite une pioche en pierre' },
+                    { id: 'm3', text: 'Construire un four', sub: '8 cobblestone en cercle sur la table de craft' },
+                    { id: 'm4', text: 'Faire fondre le fer', sub: 'Utilise du charbon comme combustible' },
+                    { id: 'm5', text: 'Fabriquer une pioche en fer', sub: 'Nécessaire pour miner l\'or et le diamant' },
+                    { id: 'm6', text: 'Trouver de l\'or', sub: 'Y=0 à Y=32' },
+                    { id: 'm7', text: 'Trouver des diamants !', sub: 'Y=0 à Y=16, niveau 11 recommandé' },
+                    { id: 'm8', text: 'Fabriquer une pioche en diamant', sub: 'Le graal du début de jeu' },
+                    { id: 'm9', text: 'Miner de l\'obsidienne', sub: 'Nécessite une pioche en diamant, trouve de la lave' },
+                    { id: 'm10', text: 'Rassembler 10+ obsidienne', sub: 'Pour le portail du Nether' }
+                ]
+            },
+            {
+                id: 'nether',
+                icon: '🔥',
+                title: 'Phase 3 : Le Nether',
+                tasks: [
+                    { id: 'n1', text: 'Allumer le portail du Nether', sub: 'Cercle d\'obsidienne + briquet (silex + fer)' },
+                    { id: 'n2', text: 'Explorer le Nether', sub: 'Attention aux ghasts et pigmen !' },
+                    { id: 'n3', text: 'Trouver une forteresse du Nether', sub: 'Structure en briques du Nether' },
+                    { id: 'n4', text: 'Tuer des Blazes', sub: 'Drop les blaze rods' },
+                    { id: 'n5', text: 'Rassembler 10+ blaze rods', sub: 'Nécessaire pour les yeux d\'Ender' },
+                    { id: 'n6', text: 'Trouver du quartz', sub: 'Optionnel mais utile pour l\'XP' },
+                    { id: 'n7', text: 'Collecter de la glowstone', sub: 'Pour l\'éclairage et les potions' },
+                    { id: 'n8', text: 'Trouver une bastion ou ruines (optionnel)', sub: 'Pour le loot bonus' }
+                ]
+            },
+            {
+                id: 'stronghold',
+                icon: '👁️',
+                title: 'Phase 4 : Préparation & Stronghold',
+                tasks: [
+                    { id: 'st1', text: 'Tuer des Endermen', sub: 'Drop les perles d\'Ender (Overworld ou Nether)' },
+                    { id: 'st2', text: 'Rassembler 12+ perles d\'Ender', sub: 'Minimum pour le portail' },
+                    { id: 'st3', text: 'Fabriquer des yeux d\'Ender', sub: 'Blaze powder + perle d\'Ender' },
+                    { id: 'st4', text: 'Trouver le Stronghold', sub: 'Lance un œil d\'Ender et suis-le !' },
+                    { id: 'st5', text: 'Explorer le Stronghold', sub: 'Trouve la salle du portail' },
+                    { id: 'st6', text: 'Compléter le portail de l\'End', sub: 'Place les yeux d\'Ender manquants' }
+                ]
+            },
+            {
+                id: 'gear',
+                icon: '⚔️',
+                title: 'Phase 5 : Équipement Final',
+                tasks: [
+                    { id: 'g1', text: 'Armure complète en diamant', sub: 'Casque, plastron, jambières, bottes' },
+                    { id: 'g2', text: 'Épée en diamant', sub: 'Sharpness recommandé' },
+                    { id: 'g3', text: 'Arc avec flèches', sub: 'Pour détruire les cristaux' },
+                    { id: 'g4', text: 'Pioche en diamant', sub: 'Pour casser les cages des cristaux' },
+                    { id: 'g5', text: 'Nourriture en quantité', sub: 'Au moins 2 stacks de nourriture' },
+                    { id: 'g6', text: 'Lits (option mais cheat)', sub: 'Pour exploser le dragon dans l\'End' },
+                    { id: 'g7', text: 'Pommes dorées', sub: 'Pour les moments critiques' },
+                    { id: 'g8', text: 'Perles d\'Ender de secours', sub: 'Pour s\'échapper si knockback' }
+                ]
+            },
+            {
+                id: 'dragon',
+                icon: '🐉',
+                title: 'Phase 6 : L\'End & Le Dragon',
+                tasks: [
+                    { id: 'd1', text: 'Entrer dans l\'End', sub: 'Sauter dans le portail' },
+                    { id: 'd2', text: 'Détruire les cristaux d\'End', sub: 'Utilise l\'arc ou grimpe et casse-les' },
+                    { id: 'd3', text: 'Éviter les attaques du dragon', sub: 'Reste mobile et regarde le ciel' },
+                    { id: 'd4', text: 'Attaquer le dragon quand il vient', sub: 'Frappe sa tête pour plus de dégâts' },
+                    { id: 'd5', text: 'Tuer l\'Ender Dragon !', sub: 'GG ! Récupère l\'œuf et l\'XP' },
+                    { id: 'd6', text: 'Récupérer l\'œuf de dragon', sub: 'Fais-le tomber sur une torche' },
+                    { id: 'd7', text: 'Explorer les cités de l\'End', sub: 'Pour les elytras et autre loot !' }
+                ]
+            }
+        ];
+
+        // Load saved progress
+        let progress = JSON.parse(localStorage.getItem('mcProgress') || '{}');
+
+        function render() {
+            const container = document.getElementById('phases');
+            container.innerHTML = '';
+
+            phases.forEach(phase => {
+                const phaseEl = document.createElement('div');
+                phaseEl.className = 'phase';
+                phaseEl.id = `phase-${phase.id}`;
+                
+                const completedTasks = phase.tasks.filter(t => progress[t.id]).length;
+                const phaseComplete = completedTasks === phase.tasks.length;
+                
+                if (phaseComplete) {
+                    phaseEl.classList.add('completed-phase');
+                }
+
+                phaseEl.innerHTML = `
+                    <div class="phase-header" onclick="togglePhase('${phase.id}')">
+                        <h2>${phase.icon} ${phase.title} <span style="color: #00ff88; font-size: 0.9rem;">(${completedTasks}/${phase.tasks.length})</span></h2>
+                        <span class="phase-toggle">▼</span>
+                    </div>
+                    <div class="phase-content">
+                        <div class="tasks">
+                            ${phase.tasks.map(task => `
+                                <div class="task ${progress[task.id] ? 'completed' : ''}" onclick="toggleTask('${task.id}', event)">
+                                    <div class="checkbox"></div>
+                                    <div class="task-text">${task.text}</div>
+                                </div>
+                                ${task.sub ? `<div class="task-sub">${task.sub}</div>` : ''}
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(phaseEl);
+            });
+
+            updateProgress();
+        }
+
+        function togglePhase(phaseId) {
+            const phase = document.getElementById(`phase-${phaseId}`);
+            phase.classList.toggle('expanded');
+        }
+
+        function toggleTask(taskId, event) {
+            event.stopPropagation();
+            progress[taskId] = !progress[taskId];
+            localStorage.setItem('mcProgress', JSON.stringify(progress));
+            render();
+        }
+
+        function updateProgress() {
+            const totalTasks = phases.reduce((acc, p) => acc + p.tasks.length, 0);
+            const completedTasks = Object.values(progress).filter(v => v).length;
+            const percentage = Math.round((completedTasks / totalTasks) * 100);
+
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressFill').textContent = percentage + '%';
+            document.getElementById('completedCount').textContent = completedTasks;
+            document.getElementById('totalCount').textContent = totalTasks;
+        }
+
+        function resetProgress() {
+            if (confirm('Es-tu sûr de vouloir réinitialiser toute ta progression ?')) {
+                progress = {};
+                localStorage.removeItem('mcProgress');
+                render();
+            }
+        }
+
+        // Expand first incomplete phase on load
+        document.addEventListener('DOMContentLoaded', () => {
+            render();
+            phases.forEach(phase => {
+                const completedTasks = phase.tasks.filter(t => progress[t.id]).length;
+                if (completedTasks < phase.tasks.length) {
+                    document.getElementById(`phase-${phase.id}`).classList.add('expanded');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
