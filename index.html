@@ -293,14 +293,14 @@
                 icon: '🌳',
                 title: 'Phase 1 : Spawn & Survie',
                 tasks: [
-                    { id: 's1', text: 'Trouver un point de spawn sécurisé', sub: 'Cherche une grotte ou construis un abri temporaire' },
-                    { id: 's2', text: 'Récolter du bois', sub: 'Punch des arbres pour obtenir des logs' },
+                    { id: 's1', text: 'Trouver un point de spawn sécurisé', sub: 'Cherche une grotte ou construis un abri temporaire avant la nuit (10 min)' },
+                    { id: 's2', text: 'Récolter ~20 logs de bois', sub: 'Nécessite ~80 planks pour les outils, coffres, et torches de départ' },
                     { id: 's3', text: 'Créer une table de craft', sub: '4 planks dans un carré 2x2' },
-                    { id: 's4', text: 'Fabriquer des outils en bois', sub: 'Pioche, hache, épée, pelle' },
-                    { id: 's5', text: 'Miner de la pierre', sub: 'Trouve du cobblestone sous terre' },
-                    { id: 's6', text: 'Fabriquer des outils en pierre', sub: 'Upgrade tes outils de base' },
-                    { id: 's7', text: 'Trouver de la nourriture', sub: 'Tue des animaux ou récolte des graines' },
-                    { id: 's8', text: 'Construire un abri de base', sub: 'Même une petite cabane suffit pour la nuit' }
+                    { id: 's4', text: 'Fabriquer les outils de base en bois', sub: 'Pioche + épée prioritaires. Hache = 2x plus rapide que main nue' },
+                    { id: 's5', text: 'Miner ~50 cobblestone', sub: 'Trouve de la pierre sous terre (Y=64+). Garde-en pour les fours et outils' },
+                    { id: 's6', text: 'Fabriquer outils en pierre complets', sub: 'Pioche (fermeté 1.5x), épée (dégâts +1), hache, pelle. La houe est optionnelle' },
+                    { id: 's7', text: 'Trouver ~20 steaks/morceaux de viande', sub: 'Tue 6-7 vaches/cochons (4 viandes chacun) ou fais une ferme de blé urgent' },
+                    { id: 's8', text: 'Construire un abri sécurisé', sub: '3x3 minimum avec porte, torches, lit. Évite les monstres qui spawn dans le noir' }
                 ]
             },
             {
@@ -308,16 +308,16 @@
                 icon: '⛏️',
                 title: 'Phase 2 : Mining & Minerais',
                 tasks: [
-                    { id: 'm1', text: 'Trouver du charbon', sub: 'Pour faire des torches' },
-                    { id: 'm2', text: 'Miner du fer', sub: 'Y=16 à Y=64, nécessite une pioche en pierre' },
-                    { id: 'm3', text: 'Construire un four', sub: '8 cobblestone en cercle sur la table de craft' },
-                    { id: 'm4', text: 'Faire fondre le fer', sub: 'Utilise du charbon comme combustible' },
-                    { id: 'm5', text: 'Fabriquer une pioche en fer', sub: 'Nécessaire pour miner l\'or et le diamant' },
-                    { id: 'm6', text: 'Trouver de l\'or', sub: 'Y=0 à Y=32' },
-                    { id: 'm7', text: 'Trouver des diamants !', sub: 'Y=0 à Y=16, niveau 11 recommandé' },
-                    { id: 'm8', text: 'Fabriquer une pioche en diamant', sub: 'Le graal du début de jeu' },
-                    { id: 'm9', text: 'Miner de l\'obsidienne', sub: 'Nécessite une pioche en diamant, trouve de la lave' },
-                    { id: 'm10', text: 'Rassembler 10+ obsidienne', sub: 'Pour le portail du Nether' }
+                    { id: 'm1', text: 'Trouver 20+ charbon', sub: 'Y=64+. Chaque torche = 1 charbon. Il en faut ~64 pour une session mining complète' },
+                    { id: 'm2', text: 'Miner 40+ minerai de fer', sub: 'Y=16 à Y=64 (niveau 32 optimal). Nécessite pioche en pierre minimum' },
+                    { id: 'm3', text: 'Fabriquer 4 fours', sub: '8 cobblestone chacun = 32 total. Multiple fours = cuisson rapide parallèle' },
+                    { id: 'm4', text: 'Faire fondre tout le fer', sub: '1 charbon = 8 items fondus. 40 fer = ~5 charbons nécessaires' },
+                    { id: 'm5', text: 'Fabriquer pioche + seau en fer', sub: '3 lingots pioche (mine or/diamant). 3 lingots seau (transport lave → obsidienne)' },
+                    { id: 'm6', text: 'Trouver 5+ lingots d\'or', sub: 'Y=0 à Y=32. Utile pour pommes dorées plus tard + briquet Nether' },
+                    { id: 'm7', text: 'Trouver 6+ diamants !', sub: 'Y=0 à Y=16 (niveau -58 en 1.18+). Strip mining sur 2 niveaux recommandé' },
+                    { id: 'm8', text: 'Fabriquer pioche + table d\'enchantement', sub: '3 diamants pioche (obligatoire obsidienne). 2 diamants + 4 obsidienne + 1 livre = table enchant' },
+                    { id: 'm9', text: 'Miner 14+ obsidienne', sub: 'Nécessite pioche diamant. Lave + eau = obsidienne. Portail = 10, table enchant = 4' },
+                    { id: 'm10', text: 'Fabriquer briquet (silex + fer)', sub: 'Silex = gravier (10% drop). Fer = 1 lingot. Nécessaire pour allumer le portail Nether' }
                 ]
             },
             {
@@ -325,14 +325,14 @@
                 icon: '🔥',
                 title: 'Phase 3 : Le Nether',
                 tasks: [
-                    { id: 'n1', text: 'Allumer le portail du Nether', sub: 'Cercle d\'obsidienne + briquet (silex + fer)' },
-                    { id: 'n2', text: 'Explorer le Nether', sub: 'Attention aux ghasts et pigmen !' },
-                    { id: 'n3', text: 'Trouver une forteresse du Nether', sub: 'Structure en briques du Nether' },
-                    { id: 'n4', text: 'Tuer des Blazes', sub: 'Drop les blaze rods' },
-                    { id: 'n5', text: 'Rassembler 10+ blaze rods', sub: 'Nécessaire pour les yeux d\'Ender' },
-                    { id: 'n6', text: 'Trouver du quartz', sub: 'Optionnel mais utile pour l\'XP' },
-                    { id: 'n7', text: 'Collecter de la glowstone', sub: 'Pour l\'éclairage et les potions' },
-                    { id: 'n8', text: 'Trouver une bastion ou ruines (optionnel)', sub: 'Pour le loot bonus' }
+                    { id: 'n1', text: 'Allumer le portail du Nether (10 obsidienne)', sub: 'Cadre 4x5 minimum (coins optionnels). Briquet ou flamme & acier pour allumer' },
+                    { id: 'n2', text: 'Explorer et marquer le chemin', sub: 'Torches, blocs colorés ou pain de mie (n\'apparaissent pas naturellement). C\'est facile de se perdre !' },
+                    { id: 'n3', text: 'Trouver une forteresse du Nether', sub: 'Structure en briques rouges/noires. Spawn entre Z = ±100 et ±200 généralement' },
+                    { id: 'n4', text: 'Tuer des Blazes au spawner', sub: 'Drop 0-1 blaze rod (50% looting). Spawn près des spawners jaunes/orange' },
+                    { id: 'n5', text: 'Rassembler 12+ blaze rods', sub: '→ 24 blaze powder. 12 yeux d\'Ender nécessitent 12 poudres. Prends des extras pour erreurs' },
+                    { id: 'n6', text: 'Collecter 2+ stacks de quartz (optionnel)', sub: 'XP rapide (10-15 par bloc). Utile pour niveaux d\'enchantement avant combat' },
+                    { id: 'n7', text: 'Rassembler 1+ stack glowstone', sub: 'Nécessite pioche en soie ou casse en dessous. Bon éclairage + potions' },
+                    { id: 'n8', text: 'Trouver bastion pour or obsidienne (optionnel)', sub: 'Piglin bartering : 1 lingot or → chance d\'avoir perles Ender (~4.7%)' }
                 ]
             },
             {
@@ -340,12 +340,12 @@
                 icon: '👁️',
                 title: 'Phase 4 : Préparation & Stronghold',
                 tasks: [
-                    { id: 'st1', text: 'Tuer des Endermen', sub: 'Drop les perles d\'Ender (Overworld ou Nether)' },
-                    { id: 'st2', text: 'Rassembler 12+ perles d\'Ender', sub: 'Minimum pour le portail' },
-                    { id: 'st3', text: 'Fabriquer des yeux d\'Ender', sub: 'Blaze powder + perle d\'Ender' },
-                    { id: 'st4', text: 'Trouver le Stronghold', sub: 'Lance un œil d\'Ender et suis-le !' },
-                    { id: 'st5', text: 'Explorer le Stronghold', sub: 'Trouve la salle du portail' },
-                    { id: 'st6', text: 'Compléter le portail de l\'End', sub: 'Place les yeux d\'Ender manquants' }
+                    { id: 'st1', text: 'Tuer des Endermen', sub: 'Drop 0-1 perle (50% → 4 avec Looting III). Nether roofs ou nuit pluie = spawn facile' },
+                    { id: 'st2', text: 'Rassembler 14+ perles d\'Ender', sub: '12 pour portail complet + 2 de secours (knockback dragon). Bartering piglin alternative' },
+                    { id: 'st3', text: 'Fabriquer 12+ yeux d\'Ender', sub: '1 blaze powder + 1 perle = 1 œil. 12 minimum pour activer portail (parfois 11 suffisent)' },
+                    { id: 'st4', text: 'Trouver le Stronghold (triangulation)', sub: 'Lance 2+ œils depuis positions éloignées (~500 blocs). Croisement = stronghold' },
+                    { id: 'st5', text: 'Explorer le Stronghold', sub: 'Stone bricks + portes en fer + bibliothèques. Portail End = salle avec silverfish spawner' },
+                    { id: 'st6', text: 'Compléter le portail de l\'End', sub: '12 cadres, certains remplis. ~10% chance d\'être complet. Place les yeux manquants' }
                 ]
             },
             {
@@ -353,14 +353,14 @@
                 icon: '⚔️',
                 title: 'Phase 5 : Équipement Final',
                 tasks: [
-                    { id: 'g1', text: 'Armure complète en diamant', sub: 'Casque, plastron, jambières, bottes' },
-                    { id: 'g2', text: 'Épée en diamant', sub: 'Sharpness recommandé' },
-                    { id: 'g3', text: 'Arc avec flèches', sub: 'Pour détruire les cristaux' },
-                    { id: 'g4', text: 'Pioche en diamant', sub: 'Pour casser les cages des cristaux' },
-                    { id: 'g5', text: 'Nourriture en quantité', sub: 'Au moins 2 stacks de nourriture' },
-                    { id: 'g6', text: 'Lits (option mais cheat)', sub: 'Pour exploser le dragon dans l\'End' },
-                    { id: 'g7', text: 'Pommes dorées', sub: 'Pour les moments critiques' },
-                    { id: 'g8', text: 'Perles d\'Ender de secours', sub: 'Pour s\'échapper si knockback' }
+                    { id: 'g1', text: 'Armure diamant complète (24 diamants)', sub: 'Casque 5 + Plastron 8 + Jambières 7 + Bottes 4. Protection IV optimal' },
+                    { id: 'g2', text: 'Épée diamant + enchant Sharpness', sub: '2 diamants. Sharpness V = +3 cœurs dégâts. Fire Aspect = empêche heal dragon' },
+                    { id: 'g3', text: 'Arc + 2+ stacks flèches', sub: 'Pour détruire cristaux End. Power V + Infinity = combo parfait. Sinon Power IV suffit' },
+                    { id: 'g4', text: 'Pioche diamant + enchant', sub: '3 diamants. Efficiency IV-V = casse cage cristaux instant. Silk Touch = bonus' },
+                    { id: 'g5', text: '3+ stacks de nourriture (steaks/pommes)', sub: 'Saturation élevée = régénération rapide. Pain = moins efficace' },
+                    { id: 'g6', text: '3+ lits (technique explosion)', sub: 'Explose dans l\'End et blessent dragon. Technique avancée mais très rapide' },
+                    { id: 'g7', text: '4+ pommes dorées (craft : 8 lingots or + pomme)', sub: 'Absorption II (+4 cœurs jaunes) + Régénération II. Utilise quand faible PV' },
+                    { id: 'g8', text: '8+ perles Ender de secours', sub: 'Pour remonter si knockback dans le vide ou s\'échapper rapidement' }
                 ]
             },
             {
@@ -368,13 +368,13 @@
                 icon: '🐉',
                 title: 'Phase 6 : L\'End & Le Dragon',
                 tasks: [
-                    { id: 'd1', text: 'Entrer dans l\'End', sub: 'Sauter dans le portail' },
-                    { id: 'd2', text: 'Détruire les cristaux d\'End', sub: 'Utilise l\'arc ou grimpe et casse-les' },
-                    { id: 'd3', text: 'Éviter les attaques du dragon', sub: 'Reste mobile et regarde le ciel' },
-                    { id: 'd4', text: 'Attaquer le dragon quand il vient', sub: 'Frappe sa tête pour plus de dégâts' },
-                    { id: 'd5', text: 'Tuer l\'Ender Dragon !', sub: 'GG ! Récupère l\'œuf et l\'XP' },
-                    { id: 'd6', text: 'Récupérer l\'œuf de dragon', sub: 'Fais-le tomber sur une torche' },
-                    { id: 'd7', text: 'Explorer les cités de l\'End', sub: 'Pour les elytras et autre loot !' }
+                    { id: 'd1', text: 'Entrer dans l\'End (pas de retour !)', sub: 'Sauter dans le portail. Pas de lit (explose). Vérifier équipement avant !' },
+                    { id: 'd2', text: 'Détruire les 10 cristaux d\'End', sub: 'Arc : 4-5 flèches par cristal. Grimpette : pioche cage puis tape cristal. HEAL le dragon si intact !' },
+                    { id: 'd3', text: 'Éviter les attaques et le vide', sub: 'Dragon inflige ~6 cœurs + knockback. Perle Ender pour remonter si projeté' },
+                    { id: 'd4', text: 'Attaquer la tête du dragon (critique)', sub: 'Frappe quand il vient au centre (perché). Tête = 1.5x dégâts. ~100 coups d\'épée diamant' },
+                    { id: 'd5', text: 'Tuer l\'Ender Dragon !', sub: '~200 PV total. Drop 12 000 XP + portail sortie + œuf. GG ! 🎉' },
+                    { id: 'd6', text: 'Récupérer l\'œuf de dragon', sub: 'Ne casse PAS directement ! Pousse-le avec piston ou fais-le tomber sur torche' },
+                    { id: 'd7', text: 'Explorer cités de l\'End (Elytra !)', sub: 'Bateau pour voler entre îles. Elytra dans bateau de l\'End + ailes de chauve-souris' }
                 ]
             }
         ];
